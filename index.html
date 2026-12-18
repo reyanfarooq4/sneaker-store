@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRIDE — Sneakers That Move First</title>
+<meta name="description" content="STRIDE demo sneaker store: limited drops, runners, court classics and street icons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f; --bg2:#111118; --card:#16161f; --card2:#1c1c28;
+  --ink:#f5f3ee; --muted:#a7a5b5; --line:rgba(255,255,255,.09);
+  --volt:#d8ff3e; --orange:#ff5a1f; --pink:#ff3e8a;
+  --radius:20px; --shadow:0 24px 60px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+::selection{background:var(--volt);color:#0a0a0f}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3,.display{font-family:'Archivo',sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* ---------- announcement + nav ---------- */
+.announce{background:var(--volt);color:#0a0a0f;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;overflow:hidden;white-space:nowrap;padding:9px 0}
+.announce-track{display:inline-block;animation:marquee 26s linear infinite}
+.announce span{margin:0 28px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:60;background:rgba(10,10,15,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:34px;height:72px}
+.logo{font-family:'Archivo';font-weight:900;font-style:italic;font-size:30px;letter-spacing:-.02em}
+.logo em{color:var(--volt);font-style:italic}
+.nav-links{display:flex;gap:28px;margin-left:8px}
+.nav-links a{font-weight:600;font-size:15px;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;display:grid;place-items:center;transition:transform .2s,border-color .2s}
+.icon-btn:hover{transform:translateY(-2px);border-color:var(--volt)}
+.badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.badge.volt{background:var(--volt);color:#0a0a0f}
+.burger{display:none}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:14px 24px 20px;background:var(--bg2)}
+.mobile-menu a{display:block;padding:12px 0;font-family:'Archivo';font-weight:800;font-size:20px;border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:block}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:74px 0 64px;background:
+  radial-gradient(700px 420px at 85% 10%,rgba(216,255,62,.16),transparent 60%),
+  radial-gradient(600px 500px at 5% 90%,rgba(255,62,138,.14),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--volt)}
+.hero h1{font-size:clamp(52px,7.4vw,96px);line-height:.94;font-weight:900;font-style:italic;letter-spacing:-.02em;text-transform:uppercase;margin:22px 0 18px}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero h1 .volt{color:var(--volt)}
+.hero p{color:var(--muted);font-size:18px;line-height:1.65;max-width:520px}
+.hero-ctas{display:flex;gap:14px;margin:32px 0 40px;flex-wrap:wrap}
+.btn{border:none;border-radius:99px;padding:16px 30px;font-weight:800;font-size:15px;letter-spacing:.02em;transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:9px}
+.btn:hover{transform:translateY(-3px)}
+.btn-volt{background:var(--volt);color:#0a0a0f;box-shadow:0 12px 34px rgba(216,255,62,.25)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.hero-stats{display:flex;gap:42px;flex-wrap:wrap}
+.hero-stats b{font-family:'Archivo';font-size:28px;font-weight:900;display:block}
+.hero-stats span{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.hero-visual{position:relative}
+.hero-card{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);transform:rotate(2.5deg);border:1px solid var(--line)}
+.hero-card img{width:100%;height:540px;object-fit:cover}
+.hero-chip{position:absolute;background:rgba(17,17,24,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow)}
+.hero-chip small{color:var(--muted);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.hero-chip b{font-family:'Archivo';font-size:19px}
+.chip-a{left:-26px;bottom:44px;animation:float 5s ease-in-out infinite}
+.chip-b{right:-14px;top:34px;animation:float 6s ease-in-out infinite reverse}
+.chip-b b{color:var(--volt)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ---------- countdown drop ---------- */
+.drop{background:linear-gradient(120deg,#1a1a05,#14141d 55%);border-block:1px solid var(--line);padding:44px 0}
+.drop-grid{display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+.drop h2{font-size:clamp(28px,3.6vw,42px);font-weight:900;font-style:italic;text-transform:uppercase}
+.drop h2 span{color:var(--orange)}
+.drop p{color:var(--muted);margin-top:6px}
+.countdown{display:flex;gap:12px;margin-left:auto}
+.cd-box{background:var(--card);border:1px solid var(--line);border-radius:16px;width:84px;padding:14px 0;text-align:center}
+.cd-box b{font-family:'Archivo';font-size:32px;font-weight:900;display:block;font-variant-numeric:tabular-nums}
+.cd-box span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- shop toolbar ---------- */
+.shop{padding:74px 0 30px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.section-head h2{font-size:clamp(36px,5vw,58px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1}
+.section-head h2 span{color:var(--volt)}
+.section-head p{color:var(--muted);margin-top:10px;max-width:520px;line-height:1.6}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.pills{display:flex;gap:9px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:10px 20px;font-weight:700;font-size:14px;transition:all .2s}
+.pill:hover{color:var(--ink);border-color:var(--muted)}
+.pill.active{background:var(--volt);border-color:var(--volt);color:#0a0a0f}
+.toolbar-right{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.search-box{display:flex;align-items:center;gap:9px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:0 18px;height:46px}
+.search-box input{background:none;border:none;outline:none;color:var(--ink);font-size:15px;width:170px;font-family:inherit}
+.search-box input::placeholder{color:var(--muted)}
+select.sort{background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:99px;height:46px;padding:0 18px;font-weight:600;font-size:14px;outline:none;font-family:inherit}
+.result-count{color:var(--muted);font-size:14px;margin:6px 0 22px}
+.result-count b{color:var(--volt)}
+
+/* ---------- product grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);border-color:rgba(216,255,62,.45);box-shadow:var(--shadow)}
+.card-media{position:relative;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(140deg,#23232f,#14141d)}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-media img{transform:scale(1.09) rotate(-1.5deg)}
+.tag{position:absolute;top:14px;left:14px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:99px}
+.tag.volt{background:var(--volt);color:#0a0a0f}
+.tag.pink{background:var(--pink)}
+.wish-btn{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(10,10,15,.65);backdrop-filter:blur(6px);color:#fff;font-size:17px;display:grid;place-items:center;transition:transform .2s,color .2s}
+.wish-btn:hover{transform:scale(1.12)}
+.wish-btn.active{color:var(--pink)}
+.quick-btn{position:absolute;left:14px;right:14px;bottom:14px;border:none;border-radius:12px;padding:12px;background:rgba(245,243,238,.95);color:#0a0a0f;font-weight:800;font-size:14px;opacity:0;transform:translateY(12px);transition:all .3s}
+.card:hover .quick-btn{opacity:1;transform:none}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card-cat{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--volt)}
+.card-name{font-family:'Archivo';font-size:20px;font-weight:800;line-height:1.15}
+.stars{color:#ffc53e;font-size:14px;letter-spacing:2px}
+.stars span{color:var(--muted);letter-spacing:0;font-size:13px}
+.card-foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:'Archivo';font-size:21px;font-weight:900}
+.price s{color:var(--muted);font-size:14px;font-weight:500;margin-left:6px}
+.add-btn{border:none;background:var(--ink);color:#0a0a0f;font-weight:800;border-radius:99px;padding:11px 18px;font-size:14px;transition:all .2s}
+.add-btn:hover{background:var(--volt);transform:translateY(-2px)}
+.empty{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--muted)}
+.empty .big{font-size:54px;margin-bottom:14px}
+.empty h3{font-size:26px;color:var(--ink);margin-bottom:8px}
+
+/* ---------- perks / story ---------- */
+.perks{padding:64px 0}
+.perks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.perk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.perk .ic{font-size:30px;margin-bottom:14px}
+.perk h3{font-size:18px;font-weight:800;margin-bottom:7px}
+.perk p{color:var(--muted);font-size:14px;line-height:1.6}
+.story{padding:20px 0 80px}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.story-card{position:relative;border-radius:26px;overflow:hidden;min-height:380px;display:flex;align-items:end;border:1px solid var(--line)}
+.story-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.story-card:hover img{transform:scale(1.06)}
+.story-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,5,10,.88))}
+.story-copy{position:relative;z-index:2;padding:32px}
+.story-copy small{color:var(--volt);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.story-copy h3{font-size:34px;font-weight:900;font-style:italic;text-transform:uppercase;margin:8px 0}
+.story-copy p{color:#d8d6e2;line-height:1.6;max-width:420px}
+
+/* ---------- newsletter / footer ---------- */
+.newsletter{background:var(--volt);color:#0a0a0f;border-radius:30px;padding:56px;margin-bottom:80px;text-align:center;position:relative;overflow:hidden}
+.newsletter h2{font-size:clamp(32px,4.6vw,52px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.02}
+.newsletter p{margin:14px auto 28px;max-width:520px;font-weight:500;line-height:1.6}
+.news-form{display:flex;gap:10px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.news-form input{flex:1;min-width:240px;border:2px solid #0a0a0f;border-radius:99px;padding:15px 22px;font-size:15px;font-family:inherit;outline:none;background:#fff}
+.news-form button{background:#0a0a0f;color:var(--volt);border:none;border-radius:99px;padding:15px 30px;font-weight:800;font-size:15px}
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:60px 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px}
+.foot-grid p{color:var(--muted);line-height:1.65;margin-top:14px;max-width:320px;font-size:14px}
+.foot-grid h4{font-family:'Archivo';font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.foot-grid a{display:block;color:var(--muted);padding:5px 0;font-size:14px}
+.foot-grid a:hover{color:var(--volt)}
+.foot-base{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+
+/* ---------- drawer / modal / toast ---------- */
+.overlay{position:fixed;inset:0;background:rgba(4,4,8,.68);backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(440px,94vw);background:var(--bg2);z-index:90;transform:translateX(105%);transition:transform .42s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:23px;font-weight:900;font-style:italic;text-transform:uppercase}
+.drawer-head h3 span{color:var(--volt)}
+.close-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.ship-bar{padding:16px 24px 4px;font-size:13px;color:var(--muted)}
+.ship-bar b{color:var(--volt)}
+.ship-track{height:7px;border-radius:99px;background:var(--card2);margin-top:9px;overflow:hidden}
+.ship-fill{height:100%;background:linear-gradient(90deg,var(--volt),#8dff57);border-radius:99px;transition:width .5s}
+.cart-items{flex:1;overflow-y:auto;padding:18px 24px;display:flex;flex-direction:column;gap:16px}
+.cart-empty{text-align:center;color:var(--muted);padding:60px 10px}
+.cart-empty .big{font-size:52px;margin-bottom:12px}
+.cart-item{display:grid;grid-template-columns:82px 1fr;gap:15px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.cart-item img{width:82px;height:82px;object-fit:cover;border-radius:11px}
+.cart-item h4{font-family:'Archivo';font-size:16px;font-weight:800;line-height:1.2}
+.cart-meta{color:var(--muted);font-size:13px;margin:4px 0 10px}
+.qty-row{display:flex;align-items:center;gap:12px}
+.qty{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:3px}
+.qty button{width:28px;height:28px;border-radius:50%;border:none;background:var(--card2);color:var(--ink);font-size:16px;font-weight:700}
+.qty b{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.line-price{margin-left:auto;font-family:'Archivo';font-weight:900}
+.remove-btn{background:none;border:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:0}
+.remove-btn:hover{color:var(--pink)}
+.drawer-foot{border-top:1px solid var(--line);padding:20px 24px 26px;background:var(--bg2)}
+.promo{display:flex;gap:9px;margin-bottom:16px}
+.promo input{flex:1;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:12px 15px;color:var(--ink);font-family:inherit;text-transform:uppercase;outline:none;min-width:0}
+.promo button{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:0 18px;font-weight:800}
+.promo-msg{font-size:13px;margin:-8px 0 12px;display:none}
+.promo-msg.ok{display:block;color:var(--volt)}
+.promo-msg.err{display:block;color:var(--pink)}
+.totals{display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--muted);margin-bottom:18px}
+.totals div{display:flex;justify-content:space-between}
+.totals .grand{color:var(--ink);font-family:'Archivo';font-size:21px;font-weight:900;border-top:1px solid var(--line);padding-top:12px}
+.totals .free{color:var(--volt);font-weight:700}
+.totals .discount{color:var(--volt)}
+.checkout-btn{width:100%;border:none;background:var(--volt);color:#0a0a0f;border-radius:99px;padding:17px;font-weight:900;font-size:16px;transition:transform .2s}
+.checkout-btn:hover{transform:translateY(-2px)}
+.checkout-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.secure-note{text-align:center;color:var(--muted);font-size:12px;margin-top:11px}
+
+.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-card{background:var(--bg2);border:1px solid var(--line);border-radius:26px;width:min(860px,100%);max-height:92dvh;overflow-y:auto;position:relative;transform:translateY(18px) scale(.98);transition:transform .35s;box-shadow:var(--shadow)}
+.modal.open .modal-card{transform:none}
+.qv-grid{display:grid;grid-template-columns:1fr 1fr}
+.qv-media{position:relative;min-height:440px;background:linear-gradient(140deg,#23232f,#14141d)}
+.qv-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qv-body{padding:36px}
+.qv-body .card-cat{margin-bottom:8px}
+.qv-body h3{font-size:36px;font-weight:900;font-style:italic;line-height:1.05;text-transform:uppercase}
+.qv-desc{color:var(--muted);line-height:1.65;margin:16px 0}
+.qv-price{font-family:'Archivo';font-size:30px;font-weight:900;margin:6px 0 22px}
+.qv-price s{color:var(--muted);font-size:18px;font-weight:500;margin-left:8px}
+.size-label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:11px}
+.size-label span{color:var(--muted);font-weight:500}
+.sizes{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.size-btn{width:56px;height:50px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;transition:all .18s}
+.size-btn:hover{border-color:var(--ink)}
+.size-btn.active{background:var(--volt);border-color:var(--volt);color:#0a0a0f}
+.size-btn:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.qv-actions{display:flex;gap:11px}
+.qv-actions .btn{flex:1;justify-content:center}
+.modal-close{position:absolute;top:16px;right:16px;z-index:3}
+.success{padding:56px 40px;text-align:center}
+.success .ring{width:92px;height:92px;margin:0 auto 24px;border-radius:50%;background:rgba(216,255,62,.13);border:2px solid var(--volt);display:grid;place-items:center;font-size:42px;color:var(--volt)}
+.success h3{font-size:36px;font-weight:900;font-style:italic;text-transform:uppercase}
+.success p{color:var(--muted);line-height:1.65;margin:14px auto 8px;max-width:460px}
+.order-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:24px auto;text-align:left;max-width:460px;font-size:14px}
+.order-box div{display:flex;justify-content:space-between;padding:5px 0;color:var(--muted)}
+.order-box div b{color:var(--ink)}
+.toast-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:10px;align-items:center;width:min(92vw,460px)}
+.toast{background:#f5f3ee;color:#0a0a0f;font-weight:700;font-size:14px;border-radius:99px;padding:14px 22px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;animation:toast-in .35s cubic-bezier(.2,.9,.3,1.3);text-align:center}
+.toast.out{opacity:0;transform:translateY(10px);transition:all .3s}
+@keyframes toast-in{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}.perks-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .nav-links{display:none}.burger{display:grid}
+  .hero-grid{grid-template-columns:1fr}.hero-card img{height:400px}
+  .chip-a{left:12px}.chip-b{right:12px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .story-grid{grid-template-columns:1fr}
+  .qv-grid{grid-template-columns:1fr}.qv-media{min-height:300px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .countdown{margin-left:0}
+  .newsletter{padding:42px 24px}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr 1fr;gap:13px}
+  .card-body{padding:13px}.card-name{font-size:16px}.price{font-size:17px}
+  .add-btn{padding:9px 13px;font-size:13px}
+  .quick-btn{display:none}
+  .hero{padding:48px 0}.hero-stats{gap:26px}
+  .cd-box{width:70px}.toolbar-right{margin-left:0;width:100%}
+  .search-box{flex:1}.search-box input{width:100%}
+  .perks-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .qv-body{padding:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="announce" aria-hidden="true"><div class="announce-track" id="announceTrack"></div></div>
+
+<header>
+  <div class="wrap nav">
+    <button class="icon-btn burger" id="burger" aria-label="Open menu">☰</button>
+    <a class="logo" href="#">STRIDE<em>.</em></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#shop">Shop</a><a href="#drop">The Drop</a><a href="#story">Collections</a><a href="#newsletter">Join</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="wishNav" aria-label="Wishlist">♡<span class="badge volt" id="wishBadge" hidden>0</span></button>
+      <button class="icon-btn" id="cartNav" aria-label="Open cart">🛍<span class="badge" id="cartBadge" hidden>0</span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#shop">Shop</a><a href="#drop">The Drop</a><a href="#story">Collections</a><a href="#newsletter">Join</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">⚡ New drop every Friday</span>
+        <h1>Move<br><span class="outline">First.</span><br><span class="volt">Land Loud.</span></h1>
+        <p>Limited runners, court icons and street heat — engineered for the city, priced for real life. Free delivery over ₹4,999, easy 15-day returns.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-volt" href="#shop">Shop the drop →</a>
+          <a class="btn btn-ghost" href="#drop">Next release</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>120K+</b><span>Happy feet</span></div>
+          <div><b>4.9★</b><span>Avg. rating</span></div>
+          <div><b>48h</b><span>Dispatch</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1100&q=80" alt="Red performance sneaker mid-air" onerror="imgFallback(this)">
+        </div>
+        <div class="hero-chip chip-a"><small>Best seller</small><b>Velocity Flux Red</b></div>
+        <div class="hero-chip chip-b"><small>Use code</small><b>RYU10 · 10% off</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="drop" id="drop">
+    <div class="wrap drop-grid">
+      <div>
+        <h2>Next drop: <span>Phantom Volt</span></h2>
+        <p>300 pairs. No restock. When the timer dies, so does your chance.</p>
+      </div>
+      <div class="countdown" role="timer" aria-label="Countdown to next drop">
+        <div class="cd-box"><b id="cdD">0</b><span>Days</span></div>
+        <div class="cd-box"><b id="cdH">00</b><span>Hours</span></div>
+        <div class="cd-box"><b id="cdM">00</b><span>Mins</span></div>
+        <div class="cd-box"><b id="cdS">00</b><span>Secs</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2>The <span>Lineup</span></h2>
+          <p>Filter by vibe, search by name, sort by price. Tap a shoe for sizes and the full story.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="pills" id="pills" role="tablist" aria-label="Categories"></div>
+        <div class="toolbar-right">
+          <label class="search-box">⌕ <input id="search" type="search" placeholder="Search sneakers…" aria-label="Search sneakers"></label>
+          <select class="sort" id="sort" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="rating">Top rated</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- PERKS -->
+  <section class="perks">
+    <div class="wrap perks-grid">
+      <div class="perk reveal"><div class="ic">🚚</div><h3>Free delivery ₹4,999+</h3><p>Pan-India shipping in 3–5 days. ₹199 flat below the threshold, no surprises at checkout.</p></div>
+      <div class="perk reveal"><div class="ic">↩️</div><h3>15-day easy returns</h3><p>Wrong size? Changed your mind? Send them back unworn, refund hits in 5 working days.</p></div>
+      <div class="perk reveal"><div class="ic">✅</div><h3>100% authentic</h3><p>Every pair verified and sealed. If it isn't real, it's free — that's the STRIDE promise.</p></div>
+      <div class="perk reveal"><div class="ic">💳</div><h3>EMI from ₹499/mo</h3><p>Split the heat, not your wallet. No-cost EMI on all major cards at checkout.</p></div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <article class="story-card reveal">
+        <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=80" alt="White sneakers on the street" onerror="imgFallback(this)">
+        <div class="story-copy"><small>Collection 01</small><h3>Street Icons</h3><p>Clean silhouettes that go with everything you own — and a few things you don't yet.</p></div>
+      </article>
+      <article class="story-card reveal">
+        <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1000&q=80" alt="Runner tying laces before a race" onerror="imgFallback(this)">
+        <div class="story-copy"><small>Collection 02</small><h3>Built To Run</h3><p>Carbon plates, nitrogen foam, zero excuses. Race-day tech for everyday kilometres.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter">
+    <div class="wrap">
+      <div class="newsletter reveal">
+        <h2>Get first dibs.<br>Every drop.</h2>
+        <p>Join 40,000+ sneakerheads on the list. Early access links, members-only prices, zero spam.</p>
+        <form class="news-form" id="newsForm">
+          <input type="email" id="newsEmail" placeholder="your@email.com" required aria-label="Email address">
+          <button type="submit">Join the list →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#">STRIDE<em>.</em></a>
+        <p>A demo concept store built with HTML, CSS and vanilla JavaScript. No real orders are processed — but the cart logic is 100% real.</p>
+      </div>
+      <div><h4>Shop</h4><a href="#shop">All sneakers</a><a href="#drop">Upcoming drop</a><a href="#story">Collections</a></div>
+      <div><h4>Help</h4><a href="#shop">Size guide</a><a href="#shop">Shipping</a><a href="#shop">Returns</a></div>
+      <div><h4>Company</h4><a href="#story">About</a><a href="#newsletter">Newsletter</a><a href="#shop">Careers</a></div>
+    </div>
+    <div class="foot-base"><span>© 2026 STRIDE. Demo concept — not a real store.</span><span>Try promo code <b>RYU10</b> for 10% off</span></div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>Your cart <span id="drawerCount"></span></h3>
+    <button class="close-btn" id="closeDrawer" aria-label="Close cart">✕</button>
+  </div>
+  <div class="ship-bar" id="shipBar"></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot" id="drawerFoot">
+    <div class="promo">
+      <input id="promoInput" placeholder="Promo code (try RYU10)" aria-label="Promo code">
+      <button id="promoBtn">Apply</button>
+    </div>
+    <p class="promo-msg" id="promoMsg"></p>
+    <div class="totals" id="totals"></div>
+    <button class="checkout-btn" id="checkoutBtn">Checkout →</button>
+    <p class="secure-note">🔒 Demo checkout — no real payment is taken.</p>
+  </div>
+</aside>
+
+<!-- QUICK VIEW / SUCCESS MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+/* ============================== DATA ============================== */
+var FALLBACK = 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80';
+function imgFallback(el){
+  if(el.dataset.fbk) { el.style.display='none'; return; }
+  el.dataset.fbk = '1'; el.src = FALLBACK;
+}
+function U(id){ return 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=900&q=80'; }
+
+var PRODUCTS = [
+  {id:1, name:'Velocity Flux Red', cat:'Running', price:8999, mrp:11999, rating:4.9, reviews:2314, tag:'Best Seller', tagCls:'', img:U('photo-1542291026-7eec264c27ff'), desc:'Nitrogen-infused foam and a sculpted heel counter. The shoe that started the STRIDE riot — featherlight, loud, impossible to ignore.', soldOut:[7]},
+  {id:2, name:'Court Legacy White', cat:'Court', price:6499, mrp:7999, rating:4.8, reviews:1876, tag:'Icon', tagCls:'volt', img:U('photo-1549298916-b41d501d3772'), desc:'Full-grain leather, gum sole, timeless court profile. Goes with denim, cargos, and questionable decisions.', soldOut:[]},
+  {id:3, name:'Phantom Knit Black', cat:'Street', price:7499, mrp:9499, rating:4.7, reviews:1204, tag:'New', tagCls:'pink', img:U('photo-1595950653106-6c9ebd614d3a'), desc:'Sock-fit engineered knit in triple black. Stealth outside, cloud inside.', soldOut:[11]},
+  {id:4, name:'Solar Flare Runner', cat:'Running', price:9999, mrp:12999, rating:4.9, reviews:986, tag:'Limited', tagCls:'pink', img:U('photo-1600185365483-26d7a4cc7519'), desc:'Carbon-plated racer with sunrise-gradient knit. Built for PBs and podium photos.', soldOut:[6,12]},
+  {id:5, name:'Retro Wave 84', cat:'Street', price:5999, mrp:7499, rating:4.6, reviews:743, tag:'', tagCls:'', img:U('photo-1608231387042-66d1773070a5'), desc:'A love letter to 1984: suede overlays, mesh toe, chunky EVA midsole. Vintage soul, modern comfort.', soldOut:[]},
+  {id:6, name:'Aero Glide Blue', cat:'Running', price:8499, mrp:10499, rating:4.8, reviews:1532, tag:'New', tagCls:'volt', img:U('photo-1606107557195-0e29a4b5b4aa'), desc:'Breathable aero-mesh upper over responsive foam. Your daily 10K just got easier.', soldOut:[]},
+  {id:7, name:'Citrus Pop Low', cat:'Street', price:4999, mrp:6499, rating:4.5, reviews:618, tag:'Sale', tagCls:'', img:U('photo-1560769629-975ec94e6a86'), desc:'Sunshine-yellow low-top that turns sidewalks into runways. Warning: compliments incoming.', soldOut:[10]},
+  {id:8, name:'Cloudstep Pure', cat:'Court', price:6999, mrp:8499, rating:4.7, reviews:1098, tag:'', tagCls:'', img:U('photo-1552346154-21d32810aba3'), desc:'Minimal white court classic with cloud-foam insole. The cleanest shoe you will ever own.', soldOut:[]},
+  {id:9, name:'Night Strike High', cat:'Court', price:10999, mrp:13999, rating:4.9, reviews:2051, tag:'Limited', tagCls:'pink', img:U('photo-1556906781-9a412961c28c'), desc:'High-top heritage silhouette, premium tumbled leather, ankle-lock collar. A grail in the making.', soldOut:[6,7]},
+  {id:10, name:'Trail Beast GTX', cat:'Running', price:11499, mrp:14499, rating:4.8, reviews:864, tag:'New', tagCls:'volt', img:U('photo-1491553895911-0055eca6402d'), desc:'Waterproof membrane, 5mm lugs, rock plate. Mud, rain, gravel — bring it all.', soldOut:[]}
+];
+var SIZES = [6,7,8,9,10,11,12];
+var CATS = ['All','Running','Street','Court'];
+var FREE_SHIP = 4999, SHIP_FEE = 199;
+var PROMOS = { 'RYU10': 0.10, 'STRIDE20': 0.20 };
+
+/* ============================== STATE ============================== */
+var state = { cat:'All', query:'', sort:'featured', cart:[], wish:[], promo:null };
+try {
+  state.cart = JSON.parse(localStorage.getItem('stride_cart') || '[]');
+  state.wish = JSON.parse(localStorage.getItem('stride_wish') || '[]');
+} catch(e){ state.cart = []; state.wish = []; }
+
+function save(){
+  try {
+    localStorage.setItem('stride_cart', JSON.stringify(state.cart));
+    localStorage.setItem('stride_wish', JSON.stringify(state.wish));
+  } catch(e){}
+}
+function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+function inr(n){ return '₹' + n.toLocaleString('en-IN'); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function stars(r){
+  var full = Math.round(r), out = '';
+  for(var i=1;i<=5;i++) out += i<=full ? '★' : '☆';
+  return out;
+}
+
+/* ============================== TOASTS ============================== */
+function toast(msg, icon){
+  var t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = '<span>' + (icon||'✓') + '</span><span>' + esc(msg) + '</span>';
+  document.getElementById('toastWrap').appendChild(t);
+  setTimeout(function(){ t.classList.add('out'); setTimeout(function(){ t.remove(); }, 320); }, 2600);
+}
+
+/* ============================== GRID ============================== */
+function visibleProducts(){
+  var list = PRODUCTS.filter(function(p){
+    var okCat = state.cat==='All' || p.cat===state.cat;
+    var q = state.query.trim().toLowerCase();
+    var okQ = !q || (p.name+' '+p.cat).toLowerCase().indexOf(q) !== -1;
+    return okCat && okQ;
+  });
+  if(state.sort==='price-asc')  list.sort(function(a,b){ return a.price-b.price; });
+  if(state.sort==='price-desc') list.sort(function(a,b){ return b.price-a.price; });
+  if(state.sort==='rating')     list.sort(function(a,b){ return b.rating-a.rating; });
+  if(state.sort==='name')       list.sort(function(a,b){ return a.name.localeCompare(b.name); });
+  return list;
+}
+function renderPills(){
+  document.getElementById('pills').innerHTML = CATS.map(function(c){
+    return '<button class="pill'+(state.cat===c?' active':'')+'" data-cat="'+c+'" role="tab" aria-selected="'+(state.cat===c)+'">'+c+'</button>';
+  }).join('');
+}
+function renderGrid(){
+  var list = visibleProducts();
+  var grid = document.getElementById('grid');
+  document.getElementById('resultCount').innerHTML =
+    'Showing <b>'+list.length+'</b> of '+PRODUCTS.length+' styles' +
+    (state.cat!=='All' ? ' in <b>'+esc(state.cat)+'</b>' : '') +
+    (state.query ? ' matching “<b>'+esc(state.query)+'</b>”' : '');
+  if(!list.length){
+    grid.innerHTML = '<div class="empty"><div class="big">👟💨</div><h3>Nothing laced up here</h3><p>No sneakers match that search. Try another name or category.</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(p){
+    var wished = state.wish.indexOf(p.id) !== -1;
+    var off = Math.round((1 - p.price/p.mrp) * 100);
+    return '<article class="card">' +
+      '<div class="card-media">' +
+        '<img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy" onerror="imgFallback(this)">' +
+        (p.tag ? '<span class="tag '+p.tagCls+'">'+esc(p.tag)+'</span>' : '') +
+        '<button class="wish-btn'+(wished?' active':'')+'" data-wish="'+p.id+'" aria-label="Toggle wishlist for '+esc(p.name)+'">'+(wished?'♥':'♡')+'</button>' +
+        '<button class="quick-btn" data-quick="'+p.id+'">Quick view · pick size</button>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<span class="card-cat">'+esc(p.cat)+' · '+off+'% off</span>' +
+        '<h3 class="card-name">'+esc(p.name)+'</h3>' +
+        '<div class="stars">'+stars(p.rating)+' <span>'+p.rating+' ('+p.reviews.toLocaleString('en-IN')+')</span></div>' +
+        '<div class="card-foot"><div class="price">'+inr(p.price)+'<s>'+inr(p.mrp)+'</s></div>' +
+        '<button class="add-btn" data-add="'+p.id+'">Add +</button></div>' +
+      '</div></article>';
+  }).join('');
+}
+
+/* ============================== CART ============================== */
+function cartCount(){ return state.cart.reduce(function(s,i){ return s+i.qty; }, 0); }
+function cartSubtotal(){
+  return state.cart.reduce(function(s,i){ var p=byId(i.id); return s + (p ? p.price*i.qty : 0); }, 0);
+}
+function cartTotals(){
+  var sub = cartSubtotal();
+  var discount = state.promo ? Math.round(sub * PROMOS[state.promo]) : 0;
+  var delivery = sub===0 ? 0 : (sub - discount >= FREE_SHIP ? 0 : SHIP_FEE);
+  return { sub:sub, discount:discount, delivery:delivery, total:sub - discount + delivery };
+}
+function addToCart(id, size, qty){
+  qty = qty || 1;
+  var found = null;
+  state.cart.forEach(function(i){ if(i.id===id && i.size===size) found = i; });
+  if(found) found.qty = Math.min(found.qty + qty, 10);
+  else state.cart.push({id:id, size:size, qty:qty});
+  save(); renderCart();
+  var p = byId(id);
+  toast(p.name + ' (UK ' + size + ') added to cart', '🛍');
+  bumpBadge();
+}
+function bumpBadge(){
+  var b = document.getElementById('cartBadge');
+  b.style.transform = 'scale(1.45)';
+  setTimeout(function(){ b.style.transform = ''; }, 220);
+}
+function renderCart(){
+  var count = cartCount();
+  var badge = document.getElementById('cartBadge');
+  badge.textContent = count; badge.hidden = count===0;
+  var wb = document.getElementById('wishBadge');
+  wb.textContent = state.wish.length; wb.hidden = state.wish.length===0;
+  document.getElementById('drawerCount').textContent = count ? '('+count+')' : '';
+
+  var t = cartTotals();
+  var shipBar = document.getElementById('shipBar');
+  if(t.sub===0){
+    shipBar.innerHTML = 'Free delivery on orders over <b>'+inr(FREE_SHIP)+'</b>';
+  } else if(t.delivery===0){
+    shipBar.innerHTML = '🎉 You unlocked <b>FREE delivery</b><div class="ship-track"><div class="ship-fill" style="width:100%"></div></div>';
+  } else {
+    var left = FREE_SHIP - (t.sub - t.discount);
+    var pct = Math.min(100, Math.round((t.sub - t.discount) / FREE_SHIP * 100));
+    shipBar.innerHTML = 'Add <b>'+inr(left)+'</b> more for free delivery<div class="ship-track"><div class="ship-fill" style="width:'+pct+'%"></div></div>';
+  }
+
+  var box = document.getElementById('cartItems');
+  if(!state.cart.length){
+    box.innerHTML = '<div class="cart-empty"><div class="big">🛒</div><h3 style="color:var(--ink);font-family:Archivo;margin-bottom:8px">Your cart is empty</h3><p>Your next favourite pair is one click away.</p></div>';
+  } else {
+    box.innerHTML = state.cart.map(function(i, idx){
+      var p = byId(i.id); if(!p) return '';
+      return '<div class="cart-item">' +
+        '<img src="'+p.img+'" alt="'+esc(p.name)+'" onerror="imgFallback(this)">' +
+        '<div><h4>'+esc(p.name)+'</h4>' +
+        '<p class="cart-meta">'+esc(p.cat)+' · Size UK '+i.size+' · '+inr(p.price)+' each</p>' +
+        '<div class="qty-row"><span class="qty">' +
+          '<button data-dec="'+idx+'" aria-label="Decrease quantity">−</button><b>'+i.qty+'</b>' +
+          '<button data-inc="'+idx+'" aria-label="Increase quantity">+</button></span>' +
+          '<span class="line-price">'+inr(p.price*i.qty)+'</span></div>' +
+        '<button class="remove-btn" data-remove="'+idx+'">Remove</button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  document.getElementById('totals').innerHTML =
+    '<div><span>Subtotal</span><span>'+inr(t.sub)+'</span></div>' +
+    (t.discount ? '<div class="discount"><span>Promo '+esc(state.promo)+' (−'+Math.round(PROMOS[state.promo]*100)+'%)</span><span>−'+inr(t.discount)+'</span></div>' : '') +
+    '<div><span>Delivery</span><span class="'+(t.delivery===0&&t.sub>0?'free':'')+'">'+(t.sub===0?'—':(t.delivery===0?'FREE':inr(t.delivery)))+'</span></div>' +
+    '<div class="grand"><span>Total</span><span>'+inr(t.total)+'</span></div>';
+  document.getElementById('checkoutBtn').disabled = !state.cart.length;
+  document.getElementById('checkoutBtn').textContent = state.cart.length ? 'Checkout · ' + inr(t.total) + ' →' : 'Checkout →';
+}
+
+/* drawer open/close */
+var drawer = document.getElementById('drawer'), overlay = document.getElementById('overlay');
+function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); drawer.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+document.getElementById('cartNav').addEventListener('click', openDrawer);
+document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+
+/* cart item controls (event delegation) */
+document.getElementById('cartItems').addEventListener('click', function(e){
+  var inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]'), rem = e.target.closest('[data-remove]');
+  if(inc){ var i1=+inc.dataset.inc; state.cart[i1].qty = Math.min(state.cart[i1].qty+1, 10); }
+  else if(dec){ var i2=+dec.dataset.dec; state.cart[i2].qty--; if(state.cart[i2].qty<=0) state.cart.splice(i2,1); }
+  else if(rem){ var i3=+rem.dataset.remove; var p=byId(state.cart[i3].id); state.cart.splice(i3,1); toast((p?p.name:'Item')+' removed', '🗑'); }
+  else return;
+  save(); renderCart();
+});
+
+/* promo */
+function applyPromo(){
+  var code = document.getElementById('promoInput').value.trim().toUpperCase();
+  var msg = document.getElementById('promoMsg');
+  if(!code) return;
+  if(PROMOS[code]){
+    state.promo = code;
+    msg.className = 'promo-msg ok';
+    msg.textContent = '✓ ' + code + ' applied — ' + Math.round(PROMOS[code]*100) + '% off your subtotal.';
+    toast('Promo ' + code + ' applied', '🏷');
+  } else {
+    state.promo = null;
+    msg.className = 'promo-msg err';
+    msg.textContent = '✕ That code is not valid. Hint: try RYU10.';
+  }
+  renderCart();
+}
+document.getElementById('promoBtn').addEventListener('click', applyPromo);
+document.getElementById('promoInput').addEventListener('keydown', function(e){ if(e.key==='Enter') applyPromo(); });
+
+/* ============================== WISHLIST ============================== */
+function toggleWish(id){
+  var i = state.wish.indexOf(id), p = byId(id);
+  if(i===-1){ state.wish.push(id); toast(p.name + ' saved to wishlist', '♥'); }
+  else { state.wish.splice(i,1); toast(p.name + ' removed from wishlist', '♡'); }
+  save(); renderGrid(); renderCart();
+}
+document.getElementById('wishNav').addEventListener('click', function(){
+  if(!state.wish.length){ toast('Your wishlist is empty — tap ♡ on any shoe', '♡'); return; }
+  var names = state.wish.map(function(id){ var p=byId(id); return p?p.name:''; }).filter(Boolean).join(', ');
+  toast('Wishlist: ' + names, '♥');
+});
+
+/* ============================== QUICK VIEW ============================== */
+var modal = document.getElementById('modal'), modalCard = document.getElementById('modalCard');
+var qvSize = 9;
+function openModal(html){ modalCard.innerHTML = html; modal.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(){ modal.classList.remove('open'); document.body.style.overflow=''; }
+modal.addEventListener('click', function(e){ if(e.target===modal) closeModal(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeModal(); closeDrawer(); } });
+
+function quickView(id){
+  var p = byId(id); if(!p) return;
+  qvSize = p.soldOut.indexOf(9)===-1 ? 9 : SIZES.filter(function(s){ return p.soldOut.indexOf(s)===-1; })[0];
+  var wished = state.wish.indexOf(p.id) !== -1;
+  openModal(
+    '<button class="close-btn modal-close" data-close aria-label="Close">✕</button>' +
+    '<div class="qv-grid">' +
+      '<div class="qv-media"><img src="'+p.img+'" alt="'+esc(p.name)+'" onerror="imgFallback(this)">' +
+      (p.tag ? '<span class="tag '+p.tagCls+'">'+esc(p.tag)+'</span>' : '') + '</div>' +
+      '<div class="qv-body">' +
+        '<span class="card-cat">'+esc(p.cat)+'</span>' +
+        '<h3>'+esc(p.name)+'</h3>' +
+        '<div class="stars">'+stars(p.rating)+' <span>'+p.rating+' · '+p.reviews.toLocaleString('en-IN')+' reviews</span></div>' +
+        '<p class="qv-desc">'+esc(p.desc)+'</p>' +
+        '<div class="qv-price">'+inr(p.price)+'<s>'+inr(p.mrp)+'</s></div>' +
+        '<div class="size-label">Select size (UK) <span>True to size</span></div>' +
+        '<div class="sizes" id="qvSizes">' + SIZES.map(function(s){
+            var out = p.soldOut.indexOf(s) !== -1;
+            return '<button class="size-btn'+(s===qvSize?' active':'')+'" data-size="'+s+'" '+(out?'disabled title="Sold out"':'')+'>'+s+'</button>';
+          }).join('') + '</div>' +
+        '<div class="qv-actions">' +
+          '<button class="btn btn-volt" id="qvAdd">Add to cart · '+inr(p.price)+'</button>' +
+          '<button class="icon-btn" id="qvWish" aria-label="Toggle wishlist" style="width:54px;height:54px;font-size:21px;color:'+(wished?'var(--pink)':'var(--ink)')+'">'+(wished?'♥':'♡')+'</button>' +
+        '</div>' +
+        '<p style="color:var(--muted);font-size:13px;margin-top:18px">🚚 Free delivery over '+inr(FREE_SHIP)+' · ↩️ 15-day returns · ✅ Authenticity guaranteed</p>' +
+      '</div></div>'
+  );
+  modalCard.querySelector('[data-close]').addEventListener('click', closeModal);
+  modalCard.querySelector('#qvSizes').addEventListener('click', function(e){
+    var b = e.target.closest('[data-size]'); if(!b || b.disabled) return;
+    qvSize = +b.dataset.size;
+    modalCard.querySelectorAll('.size-btn').forEach(function(x){ x.classList.toggle('active', +x.dataset.size===qvSize); });
+  });
+  modalCard.querySelector('#qvAdd').addEventListener('click', function(){
+    addToCart(p.id, qvSize, 1); closeModal(); openDrawer();
+  });
+  modalCard.querySelector('#qvWish').addEventListener('click', function(){ toggleWish(p.id); quickView(p.id); });
+}
+
+/* grid clicks (delegation) */
+document.getElementById('grid').addEventListener('click', function(e){
+  var add = e.target.closest('[data-add]'), wish = e.target.closest('[data-wish]'), quick = e.target.closest('[data-quick]');
+  if(add) addToCart(+add.dataset.add, 9, 1);
+  else if(wish) toggleWish(+wish.dataset.wish);
+  else if(quick) quickView(+quick.dataset.quick);
+});
+
+/* ============================== CHECKOUT ============================== */
+document.getElementById('checkoutBtn').addEventListener('click', function(){
+  if(!state.cart.length) return;
+  var t = cartTotals(), count = cartCount();
+  var orderId = 'STR' + Math.floor(100000 + Math.random()*900000);
+  var eta = new Date(Date.now() + 4*24*3600*1000).toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long'});
+  var lines = state.cart.map(function(i){
+    var p = byId(i.id);
+    return '<div><span>'+esc(p.name)+' · UK '+i.size+' × '+i.qty+'</span><b>'+inr(p.price*i.qty)+'</b></div>';
+  }).join('');
+  closeDrawer();
+  openModal(
+    '<div class="success">' +
+      '<div class="ring">✓</div>' +
+      '<h3>Order locked in!</h3>' +
+      '<p>Demo checkout complete — no real payment was taken. In a live store, this is where your confirmation email would land.</p>' +
+      '<div class="order-box">' +
+        '<div><span>Order ID</span><b>'+orderId+'</b></div>' +
+        '<div><span>Items</span><b>'+count+'</b></div>' + lines +
+        (t.discount ? '<div><span>Promo '+esc(state.promo)+'</span><b>−'+inr(t.discount)+'</b></div>' : '') +
+        '<div><span>Delivery</span><b>'+(t.delivery===0?'FREE':inr(t.delivery))+'</b></div>' +
+        '<div><span>Total paid (demo)</span><b>'+inr(t.total)+'</b></div>' +
+        '<div><span>Estimated delivery</span><b>'+eta+'</b></div>' +
+      '</div>' +
+      '<button class="btn btn-volt" id="successClose">Keep shopping →</button>' +
+    '</div>'
+  );
+  state.cart = []; state.promo = null;
+  document.getElementById('promoInput').value = '';
+  document.getElementById('promoMsg').className = 'promo-msg';
+  save(); renderCart();
+  modalCard.querySelector('#successClose').addEventListener('click', closeModal);
+  toast('Order ' + orderId + ' confirmed (demo)', '🎉');
+});
+
+/* ============================== TOOLBAR ============================== */
+document.getElementById('pills').addEventListener('click', function(e){
+  var b = e.target.closest('[data-cat]'); if(!b) return;
+  state.cat = b.dataset.cat; renderPills(); renderGrid();
+});
+document.getElementById('search').addEventListener('input', function(e){
+  state.query = e.target.value; renderGrid();
+});
+document.getElementById('sort').addEventListener('change', function(e){
+  state.sort = e.target.value; renderGrid();
+});
+
+/* ============================== MISC UI ============================== */
+document.getElementById('burger').addEventListener('click', function(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+document.querySelectorAll('#mobileMenu a').forEach(function(a){
+  a.addEventListener('click', function(){ document.getElementById('mobileMenu').classList.remove('open'); });
+});
+document.getElementById('newsForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var email = document.getElementById('newsEmail').value.trim();
+  toast('Welcome to the list, ' + email + ' — first dibs unlocked', '⚡');
+  e.target.reset();
+});
+
+/* announcement marquee */
+(function(){
+  var items = ['Free delivery over ₹4,999','Code RYU10 = 10% off','New drop every Friday','15-day easy returns','100% authentic, always'];
+  var html = items.concat(items).map(function(s){ return '<span>⚡ '+s+'</span>'; }).join('');
+  document.getElementById('announceTrack').innerHTML = html + html;
+})();
+
+/* countdown to next Friday 10:00 */
+function nextDrop(){
+  var now = new Date(), d = new Date(now);
+  d.setHours(10,0,0,0);
+  var add = (5 - now.getDay() + 7) % 7; /* Friday = 5 */
+  if(add===0 && now >= d) add = 7;
+  d.setDate(d.getDate() + add);
+  return d;
+}
+var dropAt = nextDrop();
+function tick(){
+  var diff = Math.max(0, dropAt - new Date());
+  var s = Math.floor(diff/1000);
+  document.getElementById('cdD').textContent = Math.floor(s/86400);
+  document.getElementById('cdH').textContent = String(Math.floor(s%86400/3600)).padStart(2,'0');
+  document.getElementById('cdM').textContent = String(Math.floor(s%3600/60)).padStart(2,'0');
+  document.getElementById('cdS').textContent = String(s%60).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+/* scroll reveal */
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+
+/* init */
+renderPills(); renderGrid(); renderCart();
+</script>
+</body>
+</html>
