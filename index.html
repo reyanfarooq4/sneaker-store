@@ -282,7 +282,17 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:60px 0 34p
 }
 </style>
 <script type="module" src="https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
-<style>.viewer3d{padding:70px 5vw;max-width:1300px;margin:auto}.viewer-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}@media(max-width:900px){.viewer-grid{grid-template-columns:1fr}}.stage3d{border-radius:26px;background:radial-gradient(circle at 50% 65%,#2a2f1a,#12141c 65%);border:1px solid #ffffff22;overflow:hidden;position:relative}model-viewer{width:100%;height:520px}@media(max-width:600px){model-viewer{height:400px}}.hint3d{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#000a;color:#fff;padding:8px 16px;border-radius:99px;font-size:13px;white-space:nowrap}.sw3d{width:42px;height:42px;border-radius:50%;border:3px solid transparent;cursor:pointer}.sw3d.active{border-color:#c8ff2e;transform:scale(1.1)}</style>
+<style>.viewer3d{padding:70px 5vw;max-width:1300px;margin:auto}.viewer-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}@media(max-width:900px){.viewer-grid{grid-template-columns:1fr}}.stage3d{border-radius:26px;background:radial-gradient(circle at 50% 65%,#2a2f1a,#12141c 65%);border:1px solid #ffffff22;overflow:hidden;position:relative}model-viewer{width:100%;height:520px}@media(max-width:600px){model-viewer{height:400px}}.hint3d{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#000a;color:#fff;padding:8px 16px;border-radius:99px;font-size:13px;white-space:nowrap}.sw3d{width:42px;height:42px;border-radius:50%;border:3px solid transparent;cursor:pointer}.sw3d.active{border-color:#c8ff2e;transform:scale(1.1)}
+.load3d{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;color:#fff;background:radial-gradient(circle at 50% 65%,#2a2f1a,#12141c 70%);z-index:2;text-align:center;padding:20px}
+.load3d .spin{width:44px;height:44px;border-radius:50%;border:4px solid #ffffff33;border-top-color:#c8ff2e;animation:spin3d .8s linear infinite}
+@keyframes spin3d{to{transform:rotate(360deg)}}
+.load3d.done{display:none}
+.size3d{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.size3d button{min-width:48px;padding:10px 0;border-radius:12px;border:1px solid #ffffff44;background:transparent;color:inherit;font-weight:700;cursor:pointer}
+.size3d button.active{background:#c8ff2e;color:#111;border-color:#c8ff2e}
+.size3d button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.buy3d{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.buy3d .p3d{font-size:26px;font-weight:900}.buy3d .p3d s{opacity:.5;font-size:16px;margin-left:8px}</style>
 <style>
 @media(max-width:640px){
  .grid{grid-template-columns:1fr 1fr;gap:12px}
@@ -364,12 +374,16 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:60px 0 34p
   <!-- SHOP -->
   <section class="viewer3d" id="viewer3d">
  <div class="viewer-grid">
-  <div class="stage3d"><model-viewer id="mv3d" src="shoe.glb" alt="STRIDE Velocity Runner in 3D" camera-controls auto-rotate auto-rotate-delay="800" rotation-per-second="24deg" shadow-intensity="1.2" exposure="1.1" environment-image="neutral" camera-orbit="35deg 72deg 105%"></model-viewer><div class="hint3d">Drag to rotate · Pinch to zoom</div></div>
+  <div class="stage3d"><div class="load3d" id="load3d"><div class="spin"></div><b>Loading 3D shoe…</b><span id="load3dPct">0%</span><small style="opacity:.7">First load takes a few seconds</small></div><model-viewer id="mv3d" src="shoe.glb" poster="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1100&q=80" alt="STRIDE Velocity Runner in 3D" camera-controls auto-rotate auto-rotate-delay="800" rotation-per-second="24deg" shadow-intensity="1.2" exposure="1.1" environment-image="neutral" camera-orbit="35deg 72deg 105%"></model-viewer><div class="hint3d">Drag to rotate · Pinch to zoom</div></div>
   <div><p style="color:#c8ff2e;font-weight:800;letter-spacing:3px">TRY IT IN 3D</p>
   <h2 style="font-size:clamp(34px,5vw,56px);line-height:1">Velocity Runner,<br>every angle.</h2>
   <p style="opacity:.75;line-height:1.6;margin:16px 0">Rotate it, zoom into the knit, switch colourways live on the 3D model.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap" id="colors3d"></div>
-  <p id="way3d" style="margin-top:14px;font-weight:700">Original colourway</p></div>
+  <p id="way3d" style="margin-top:14px;font-weight:700">Original colourway</p>
+  <p style="margin-top:18px;font-weight:700">Pick your size (UK)</p>
+  <div class="size3d" id="sizes3d"></div>
+  <div class="buy3d"><span class="p3d">₹8,999<s>₹11,999</s></span><button class="btn btn-volt" id="add3d" type="button">Add to cart →</button></div>
+  <p style="opacity:.65;font-size:13px;margin-top:8px">Velocity Flux Red · UK 7 sold out · Free delivery over ₹4,999</p></div>
  </div>
 </section>
 <script>
@@ -377,7 +391,12 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:60px 0 34p
 const box=document.getElementById('colors3d');
 ways.forEach((w,i)=>{const b=document.createElement('button');b.className='sw3d'+(i===5?' active':'');b.style.background=w[1];b.title=w[0];b.onclick=()=>{cur=w;box.querySelectorAll('.sw3d').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('way3d').textContent=w[0]+' colourway';apply()};box.appendChild(b)});
 function apply(){if(!mv.model)return;mv.model.materials.forEach(m=>{try{m.pbrMetallicRoughness.setBaseColorFactor(cur[2])}catch(e){}})}
-mv.addEventListener('load',apply);})();
+const load=document.getElementById('load3d'),pct=document.getElementById('load3dPct');
+mv.addEventListener('progress',e=>{pct.textContent=Math.round((e.detail.totalProgress||0)*100)+'%'});
+mv.addEventListener('load',()=>{apply();load.classList.add('done')});
+let size3d=9;const sbox=document.getElementById('sizes3d');
+[6,7,8,9,10,11,12].forEach(z=>{const b=document.createElement('button');b.type='button';b.textContent=z;if(z===7){b.disabled=true;b.title='Sold out'}if(z===size3d)b.classList.add('active');b.onclick=()=>{size3d=z;sbox.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active')};sbox.appendChild(b)});
+document.getElementById('add3d').onclick=()=>{if(window.addToCart){addToCart(1,size3d);if(window.openDrawer)openDrawer()}};})();
 </script>
 <section class="shop" id="shop">
     <div class="wrap">
