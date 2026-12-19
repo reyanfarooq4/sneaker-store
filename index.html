@@ -418,13 +418,13 @@ mv.addEventListener('load',apply);})();
   <!-- STORY -->
   <section class="story" id="story">
     <div class="wrap story-grid">
-      <article class="story-card reveal">
+      <article class="story-card reveal" data-collection="Street" role="button" tabindex="0" style="cursor:pointer">
         <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=80" alt="White sneakers on the street" onerror="imgFallback(this)">
-        <div class="story-copy"><small>Collection 01</small><h3>Street Icons</h3><p>Clean silhouettes that go with everything you own — and a few things you don't yet.</p></div>
+        <div class="story-copy"><small>Collection 01</small><h3>Street Icons</h3><p>Clean silhouettes that go with everything you own — and a few things you don't yet.</p><span style="display:inline-block;margin-top:14px;background:#c8ff2e;color:#000;font-weight:800;padding:10px 18px;border-radius:99px">Shop Street →</span></div>
       </article>
-      <article class="story-card reveal">
+      <article class="story-card reveal" data-collection="Running" role="button" tabindex="0" style="cursor:pointer">
         <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1000&q=80" alt="Runner tying laces before a race" onerror="imgFallback(this)">
-        <div class="story-copy"><small>Collection 02</small><h3>Built To Run</h3><p>Carbon plates, nitrogen foam, zero excuses. Race-day tech for everyday kilometres.</p></div>
+        <div class="story-copy"><small>Collection 02</small><h3>Built To Run</h3><p>Carbon plates, nitrogen foam, zero excuses. Race-day tech for everyday kilometres.</p><span style="display:inline-block;margin-top:14px;background:#c8ff2e;color:#000;font-weight:800;padding:10px 18px;border-radius:99px">Shop Running →</span></div>
       </article>
     </div>
   </section>
@@ -875,6 +875,15 @@ if('IntersectionObserver' in window){
 
 /* init */
 renderPills(); renderGrid(); renderCart();
+</script>
+<script>
+document.querySelectorAll('[data-collection]').forEach(function(card){
+ function go(){var cat=card.dataset.collection;
+  document.querySelectorAll('#pills button').forEach(function(b){if(b.textContent.trim()===cat)b.click()});
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
+ card.addEventListener('click',go);
+ card.addEventListener('keydown',function(e){if(e.key==='Enter')go()});
+});
 </script>
 </body>
 </html>
